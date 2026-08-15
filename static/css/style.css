@@ -272,6 +272,20 @@ code, .mono { font-family: var(--font-mono); }
 .text-success { color: var(--success) !important; }
 .text-dark { color: #f8fafc !important; }
 
+/* ---------- Small Text Visibility & Contrast ---------- */
+small, .small, p.small, span.small, div.small, td.small {
+  color: #cbd5e1 !important;
+  font-weight: 500;
+}
+.extra-small {
+  font-size: 0.75rem;
+  color: #a0aec0 !important;
+  font-weight: 500;
+}
+.text-muted, small.text-muted, .small.text-muted {
+  color: #94a3b8 !important;
+}
+
 /* ---------- Leaflet Map Popups Dark Theme ---------- */
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
   background: var(--bg-surface) !important;
