@@ -76,7 +76,7 @@ function renderAttackList(events) {
   }
 
   container.innerHTML = events.map(ev => {
-    const riskBadgeClass = ev.risk_level === 'high' ? 'bg-danger text-light' : ev.risk_level === 'medium' ? 'bg-warning text-dark' : 'bg-success text-light';
+    const riskBadgeClass = ev.risk_level === 'high' ? 'bg-danger text-light' : ev.risk_level === 'medium' ? 'bg-warning text-light' : 'bg-success text-light';
     const borderClass = ev.risk_level === 'high' ? 'border-danger' : ev.risk_level === 'medium' ? 'border-warning' : 'border-success';
     const formattedTime = new Date(ev.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const formattedDate = new Date(ev.created_at).toLocaleDateString([], { month: 'short', day: 'numeric' });
@@ -153,7 +153,7 @@ async function refreshThreatMap() {
           <div class="small">
             <strong>Attacker IP:</strong> <code class="text-info fs-6 mono-code">${ev.ip_address}</code><br>
             <strong>GPS Coordinates:</strong> <code class="mono-code">${ev.lat.toFixed(4)}°, ${ev.lon.toFixed(4)}°</code><br>
-            <strong>Risk Score:</strong> <span class="badge ${ev.risk_level === 'high' ? 'bg-danger' : ev.risk_level === 'medium' ? 'bg-warning text-dark' : 'bg-success'}">${ev.risk_score} (${ev.risk_level.toUpperCase()})</span><br>
+            <strong>Risk Score:</strong> <span class="badge ${ev.risk_level === 'high' ? 'bg-danger' : ev.risk_level === 'medium' ? 'bg-warning text-light' : 'bg-success'}">${ev.risk_score} (${ev.risk_level.toUpperCase()})</span><br>
             <strong>Action Taken:</strong> <code>${ev.action_taken ? ev.action_taken.toUpperCase() : 'MONITORED'}</code><br>
             <small class="text-muted"><i class="bi bi-clock"></i> ${new Date(ev.created_at).toLocaleString()}</small>
           </div>

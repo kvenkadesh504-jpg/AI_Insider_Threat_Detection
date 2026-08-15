@@ -262,14 +262,37 @@ code, .mono { font-family: var(--font-mono); }
 
 .badge { font-weight: 600; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; padding: 0.38em 0.62em; }
 .bg-success { background: var(--success-soft) !important; color: var(--success) !important; }
-.bg-warning { background: var(--warning-soft) !important; color: var(--warning) !important; }
+.bg-warning { background: rgba(245, 166, 35, 0.22) !important; color: #facc15 !important; border: 1px solid rgba(245, 166, 35, 0.35); }
 .bg-danger  { background: var(--danger-soft)  !important; color: var(--danger)  !important; }
 .bg-secondary { background: var(--bg-surface-2) !important; color: var(--text-secondary) !important; }
 .text-primary { color: var(--accent) !important; }
 .text-muted { color: var(--text-muted) !important; }
 .text-danger { color: var(--danger) !important; }
-.text-warning { color: var(--warning) !important; }
+.text-warning { color: #facc15 !important; }
 .text-success { color: var(--success) !important; }
+.text-dark { color: #f8fafc !important; }
+
+/* ---------- Leaflet Map Popups Dark Theme ---------- */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border-radius: var(--radius-sm) !important;
+}
+.leaflet-popup-content {
+  color: var(--text-primary) !important;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.leaflet-popup-content strong {
+  color: var(--accent) !important;
+}
+.leaflet-container {
+  font-family: var(--font-body) !important;
+  background: var(--bg-void) !important;
+}
 
 .alert { border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
 .alert-success { background: var(--success-soft); color: var(--success); }
