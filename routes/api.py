@@ -20,6 +20,7 @@ def live_activity():
         "risk_score": r.risk_score,
         "risk_level": r.risk_level,
         "action_taken": r.action_taken,
+        "risk_reasons": r.risk_reasons,
         "created_at": r.created_at.isoformat(),
     } for r in rows])
 
