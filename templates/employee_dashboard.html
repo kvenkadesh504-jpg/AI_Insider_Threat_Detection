@@ -64,7 +64,7 @@
           <td class="mono">{{ log.risk_score }}</td>
           <td><span class="badge {{ risk_badge(log.risk_level) }}">{{ log.risk_level|capitalize }}</span></td>
           <td>{{ log.action_taken }}</td>
-          <td><i class="bi bi-info-circle text-muted" style="cursor:help;" title="{{ format_reasons(log.risk_reasons) }}"></i></td>
+          <td><span class="small text-secondary" title="{{ format_reasons(log.risk_reasons) }}">{{ format_reasons(log.risk_reasons) }}</span></td>
         </tr>
         {% else %}
         <tr><td colspan="9" class="text-center text-muted py-3">No login activity yet.</td></tr>

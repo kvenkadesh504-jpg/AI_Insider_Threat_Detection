@@ -41,7 +41,7 @@
           <td>{{ r.ip_address }}</td>
           <td>{{ r.risk_score }}</td>
           <td>{{ r.risk_level|capitalize }}</td>
-          <td><i class="bi bi-info-circle text-muted" style="cursor:help;" title="{{ format_reasons(r.risk_reasons) }}"></i></td>
+          <td><span class="small text-secondary" title="{{ format_reasons(r.risk_reasons) }}">{{ format_reasons(r.risk_reasons) }}</span></td>
           <td>
             {% if r.report_path %}
             <a href="{{ url_for('reports.download_report', evidence_id=r.id) }}" class="btn btn-sm btn-outline-primary">

@@ -18,7 +18,7 @@
           <td>{{ entry.actor }}</td>
           <td><span class="badge bg-secondary">{{ entry.action }}</span></td>
           <td>{{ entry.target_user_id or "-" }}</td>
-          <td class="small text-muted">{{ entry.details or "-" }}</td>
+          <td class="small text-secondary">{{ entry.details or "-" }}</td>
         </tr>
         {% else %}
         <tr><td colspan="5" class="text-center text-muted py-3">No audit entries yet.</td></tr>

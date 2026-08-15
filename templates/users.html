@@ -25,10 +25,10 @@
           <td>
             {% if u.is_blocked %}
               <span class="badge bg-danger" title="{{ u.blocked_reason or '' }}">Blocked</span>
-              {% if u.blocked_reason %}<div class="small text-muted mt-1">{{ u.blocked_reason }}</div>{% endif %}
+              {% if u.blocked_reason %}<div class="small text-secondary mt-1">{{ u.blocked_reason }}</div>{% endif %}
             {% else %}
               <span class="badge bg-success">Active</span>
-              {% if u.unblocked_at %}<div class="small text-muted mt-1">Restored by {{ u.unblocked_by }}</div>{% endif %}
+              {% if u.unblocked_at %}<div class="small text-secondary mt-1">Restored by {{ u.unblocked_by }}</div>{% endif %}
             {% endif %}
           </td>
           <td>
