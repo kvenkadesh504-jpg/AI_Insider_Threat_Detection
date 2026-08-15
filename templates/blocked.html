@@ -14,14 +14,14 @@
   <div class="card auth-card shadow-lg text-center">
     <div class="card-body p-4">
       <div class="auth-icon tone-danger"><i class="bi bi-shield-x"></i></div>
-      <span class="eyebrow">Smart Recovery Triggered</span>
-      <h4 class="fw-bold mt-1">Account Locked</h4>
-      <p class="text-muted small">
+      <span class="eyebrow text-danger fw-bold">Smart Recovery Triggered</span>
+      <h4 class="fw-bold mt-1 text-light">Account Locked</h4>
+      <p class="text-secondary small mt-2 fs-6" style="color: var(--text-secondary) !important;">
         This account has been locked due to suspicious activity or repeated failed logins.
         An administrator has been notified and an incident report has been generated.
       </p>
-      <p class="small">Please contact your IT Security team to restore access.</p>
-      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary mt-2">Back to Login</a>
+      <p class="small text-light fw-medium">Please contact your IT Security team to restore access.</p>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary mt-3 px-4">Back to Login</a>
     </div>
   </div>
 </div>
