@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Insider Threat Detection - Architecture Diagram</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card-bg: rgba(18, 26, 44, 0.75);
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem 0;
+            background: radial-gradient(circle at top, rgba(99, 102, 241, 0.15), transparent 70%);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+            background: linear-gradient(135deg, #a5b4fc, #6366f1, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        main {
+            max-width: 1400px;
+            width: 92%;
+            margin: 2rem auto;
+        }
+
+        .diagram-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AI Insider Threat Detection & Smart Recovery</h1>
+        <p class="subtitle">System Architecture & Data Flow Diagram</p>
+    </header>
+
+    <main>
+        <div class="diagram-card">
+            <pre class="mermaid">
+flowchart TB
+    subgraph ClientLayer ["1. Client / User Interface (Frontend)"]
+        User[("👤 Employee / User")]
+        Admin[("🛡️ System Admin")]
+        UI["🖥️ Flask Templates (Bootstrap 5, JS)"]
+        Charts["📊 Chart.js & 🗺️ Leaflet.js Map"]
+    end
+
+    subgraph RouteLayer ["2. Flask Web Application (Routes)"]
+        AuthRoute["🔐 Auth Route (/login, /register, /otp)"]
+        AdminRoute["⚙️ Admin Route (/admin/dashboard, /admin/users)"]
+        AIRoute["🧠 AI & Map Route (/ai/threat-map, /ai/analytics)"]
+        ReportRoute["📄 Reports Route (/reports/evidence)"]
+    end
+
+    subgraph SecurityLayer ["3. Security & UBA Engine (User Behavior Analytics)"]
+        UBA["🔍 Activity Tracker (IP, OS, Device, GeoLocation, Frequency)"]
+        OTP["🔑 OTP Service (security/otp.py)"]
+        Recovery["🚨 Smart Recovery Engine (security/recovery.py)"]
+    end
+
+    subgraph AIEngine ["4. AI Threat & Risk Model"]
+        FeatEng["⚙️ Feature Engineering (Encoder & Scaler)"]
+        TFModel["🤖 TensorFlow / Keras Model (Risk Score 0-100)"]
+        Fallback["📐 Heuristic Rule Scorer (Fallback)"]
+    end
+
+    subgraph DataStorage ["5. Database & Storage"]
+        DB[("🗄️ SQLite / MySQL Database")]
+        Logs["📋 Audit Logs & Login Activity"]
+        PdfStore["📁 Evidence PDF Reports"]
+    end
+
+    subgraph ExternalServices ["6. External APIs & Services"]
+        GeoAPI["🌐 IP-API (GeoLocation Service)"]
+        OpenAI["🤖 OpenAI API (AI Security Chatbot)"]
+        SMTP["📧 Email SMTP Service (OTP & Alerts)"]
+    end
+
+    %% Flow Connections
+    User -->|Login Attempt| UI
+    Admin -->|Monitor Dashboard & Chatbot| UI
+    UI --> AuthRoute
+    UI --> AdminRoute
+    UI --> AIRoute
+
+    AuthRoute --> UBA
+    UBA <-->|Fetch Location| GeoAPI
+    UBA --> FeatEng
+
+    FeatEng --> TFModel
+    TFModel -- Model Missing --> Fallback
+    TFModel --> Decision{"⚖️ Risk Level Check"}
+    Fallback --> Decision
+
+    Decision -- Low Risk (0-30) --> Allow["✅ Allow Login"] --> DB
+    Decision -- Medium Risk (31-70) --> OTP --> SMTP --> User
+    Decision -- High Risk (71-100) --> Recovery
+
+    Recovery -->|Lock Account & Kill Session| DB
+    Recovery -->|Generate Report| PdfStore
+    Recovery -->|Send Alert| SMTP
+
+    AIRoute <-->|AI Security Questions| OpenAI
+    AdminRoute --> Charts
+    Charts <-->|Read Activity & Risk Data| DB
+            </pre>
+        </div>
+    </main>
+
+    <footer>
+        AI Insider Threat Detection & System Architecture • Generated for Browser Viewing
+    </footer>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
