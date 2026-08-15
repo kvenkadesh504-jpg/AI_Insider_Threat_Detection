@@ -1,0 +1,2 @@
+/* Admin-dashboard-specific tweaks. Core theme lives in style.css */
+.stat-card i { opacity: 0.95; }

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+*.log
+*.db
+ai/model.keras
+ai/scaler.pkl
+ai/encoders.pkl
+reports/generated_reports/*.pdf
+.pytest_cache/
+instance/
+venv_old/
+ai/model.pkl
+venv_old/
+ai/model.pkl

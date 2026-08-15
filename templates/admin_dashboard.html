@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="section-title mb-3">
+  <div>
+    <span class="eyebrow">Live Overview</span>
+    <h3 class="mb-0">Admin Dashboard</h3>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon tone-accent"><i class="bi bi-people-fill"></i></div>
+      <div>
+        <div class="stat-value">{{ total_users }}</div>
+        <div class="stat-label">Total Users</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card risk-glow-high">
+      <div class="stat-icon tone-danger"><i class="bi bi-lock-fill"></i></div>
+      <div>
+        <div class="stat-value">{{ blocked_users }}</div>
+        <div class="stat-label">Blocked Accounts</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card risk-glow-medium">
+      <div class="stat-icon tone-warning"><i class="bi bi-exclamation-triangle-fill"></i></div>
+      <div>
+        <div class="stat-value">{{ medium_risk_count }}</div>
+        <div class="stat-label">Medium Risk Events</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card risk-glow-high">
+      <div class="stat-icon tone-danger"><i class="bi bi-shield-x"></i></div>
+      <div>
+        <div class="stat-value">{{ high_risk_count }}</div>
+        <div class="stat-label">High Risk Events</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+    <span><i class="bi bi-activity"></i> Live Login Monitoring</span>
+    <span class="badge live-badge" id="liveIndicator"><span class="status-dot" style="width:6px;height:6px;"></span> Live</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle" id="liveTable">
+      <thead>
+        <tr><th>Time</th><th>User ID</th><th>IP</th><th>Location</th><th>Risk Score</th><th>Level</th><th>Action</th><th>Why</th></tr>
+      </thead>
+      <tbody id="liveTableBody">
+        {% for log in recent_activity %}
+        <tr>
+          <td class="mono">{{ format_datetime(log.created_at) }}</td>
+          <td class="mono">{{ log.user_id }}</td>
+          <td class="mono">{{ log.ip_address }}{% if log.is_proxy %} <i class="bi bi-shield-exclamation text-danger" title="VPN / Proxy / Hosting IP detected"></i>{% endif %}</td>
+          <td>{{ log.location or "-" }}</td>
+          <td class="mono">{{ log.risk_score }}</td>
+          <td><span class="badge {{ risk_badge(log.risk_level) }}">{{ log.risk_level|capitalize }}</span></td>
+          <td>{{ log.action_taken }}</td>
+          <td><i class="bi bi-info-circle text-muted" style="cursor:help;" title="{{ format_reasons(log.risk_reasons) }}"></i></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

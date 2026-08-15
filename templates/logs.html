@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs{% endblock %}
+{% block page_title %}Audit Logs{% endblock %}
+{% block content %}
+<span class="eyebrow">Response</span>
+<h3><i class="bi bi-journal-text"></i> Audit Logs</h3>
+
+<div class="card mt-3">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr><th>Time</th><th>Actor</th><th>Action</th><th>Target User ID</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        {% for entry in audit_entries %}
+        <tr>
+          <td>{{ format_datetime(entry.created_at) }}</td>
+          <td>{{ entry.actor }}</td>
+          <td><span class="badge bg-secondary">{{ entry.action }}</span></td>
+          <td>{{ entry.target_user_id or "-" }}</td>
+          <td class="small text-muted">{{ entry.details or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted py-3">No audit entries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

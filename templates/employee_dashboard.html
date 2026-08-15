@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Employee Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<span class="eyebrow">Welcome back</span>
+<h3 class="mb-1">{{ current_user.full_name }}</h3>
+<p class="text-muted">Department: {{ current_user.department or "-" }}</p>
+
+<div class="row g-3 mt-1">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon tone-accent"><i class="bi bi-clock-history"></i></div>
+      <div>
+        <div class="stat-label mb-1">Last Login</div>
+        <div class="mono" style="font-size:0.95rem;">{{ format_datetime(current_user.last_login_at) }}</div>
+        <small class="text-muted mono">{{ current_user.last_login_ip or "-" }}</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon {{ 'tone-danger' if current_user.is_blocked else 'tone-success' }}">
+        <i class="bi {{ 'bi-lock-fill' if current_user.is_blocked else 'bi-check-circle-fill' }}"></i>
+      </div>
+      <div>
+        <div class="stat-label mb-1">Account Status</div>
+        {% if current_user.is_blocked %}
+          <span class="badge bg-danger fs-6">Blocked</span>
+        {% else %}
+          <span class="badge bg-success fs-6">Active</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon tone-accent"><i class="bi bi-person-badge-fill"></i></div>
+      <div>
+        <div class="stat-label mb-1">Role</div>
+        <p class="mb-0 text-capitalize fw-semibold">{{ current_user.role }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header fw-bold">Recent Login Activity</div>
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead>
+        <tr>
+          <th>Date/Time</th><th>IP Address</th><th>Location</th><th>Browser</th><th>Device</th>
+          <th>Risk Score</th><th>Risk Level</th><th>Action</th><th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in recent_logins %}
+        <tr>
+          <td class="mono">{{ format_datetime(log.created_at) }}</td>
+          <td class="mono">{{ log.ip_address }}{% if log.is_proxy %} <i class="bi bi-shield-exclamation text-danger" title="VPN / Proxy / Hosting IP detected"></i>{% endif %}</td>
+          <td>{{ log.location or "-" }}</td>
+          <td>{{ log.browser }}</td>
+          <td>{{ log.device }}</td>
+          <td class="mono">{{ log.risk_score }}</td>
+          <td><span class="badge {{ risk_badge(log.risk_level) }}">{{ log.risk_level|capitalize }}</span></td>
+          <td>{{ log.action_taken }}</td>
+          <td><i class="bi bi-info-circle text-muted" style="cursor:help;" title="{{ format_reasons(log.risk_reasons) }}"></i></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-3">No login activity yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
