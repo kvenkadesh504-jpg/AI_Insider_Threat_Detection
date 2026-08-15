@@ -14,14 +14,14 @@
       <tbody>
         {% for entry in audit_entries %}
         <tr>
-          <td>{{ format_datetime(entry.created_at) }}</td>
-          <td>{{ entry.actor }}</td>
-          <td><span class="badge bg-secondary">{{ entry.action }}</span></td>
-          <td>{{ entry.target_user_id or "-" }}</td>
-          <td class="small text-secondary">{{ entry.details or "-" }}</td>
+          <td class="mono text-info fw-semibold">{{ format_datetime(entry.created_at) }}</td>
+          <td><span class="fw-semibold text-light">{{ entry.actor }}</span></td>
+          <td><span class="badge bg-secondary text-light px-2 py-1">{{ entry.action }}</span></td>
+          <td class="mono text-light">{{ entry.target_user_id or "-" }}</td>
+          <td class="small text-light fw-medium">{{ entry.details or "-" }}</td>
         </tr>
         {% else %}
-        <tr><td colspan="5" class="text-center text-muted py-3">No audit entries yet.</td></tr>
+        <tr><td colspan="5" class="text-center text-light py-3">No audit entries yet.</td></tr>
         {% endfor %}
       </tbody>
     </table>
