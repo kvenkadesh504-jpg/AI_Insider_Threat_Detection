@@ -34,8 +34,6 @@
         <a class="sidebar-link {{ 'active' if request.endpoint == 'reports.evidence_list' }}" href="{{ url_for('reports.evidence_list') }}"><i class="bi bi-file-earmark-pdf-fill"></i> Forensic Reports</a>
         <a class="sidebar-link {{ 'active' if request.endpoint == 'admin.logs' }}" href="{{ url_for('admin.logs') }}"><i class="bi bi-journal-text"></i> Audit Logs</a>
 
-        <div class="nav-section-label">Assistant</div>
-        <a class="sidebar-link {{ 'active' if request.endpoint == 'chatbot.chatbot_page' }}" href="{{ url_for('chatbot.chatbot_page') }}"><i class="bi bi-robot"></i> AI Chatbot</a>
       {% else %}
         <div class="nav-section-label">My Account</div>
         <a class="sidebar-link {{ 'active' if request.endpoint == 'employee.dashboard' }}" href="{{ url_for('employee.dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
@@ -83,6 +81,8 @@
     </div>
   </div>
 </div>
+
+{% include "components/chatbot_widget.html" %}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="{{ url_for('static', filename='js/cyber_3d_bg.js') }}"></script>

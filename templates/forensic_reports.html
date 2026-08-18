@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Forensic Reports{% endblock %}
+{% block page_title %}Forensic Reports{% endblock %}
+{% block content %}
+
+<div class="section-title">
+  <div>
+    <span class="eyebrow">Security Response</span>
+    <h3 class="mb-0"><i class="bi bi-file-earmark-pdf-fill"></i> Forensic Incident Reports</h3>
+  </div>
+</div>
+<p class="text-muted small mb-3">All Smart Recovery-triggered forensic PDF reports generated from high-risk login events.</p>
+
+<div class="card mt-2">
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>User ID</th>
+          <th>IP Address</th>
+          <th>Risk Score</th>
+          <th>Level</th>
+          <th>Reason</th>
+          <th>Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ format_datetime(r.created_at) }}</td>
+          <td>{{ r.user_id }}</td>
+          <td>{{ r.ip_address }}</td>
+          <td>
+            <span class="badge {% if r.risk_level == 'high' %}bg-danger{% elif r.risk_level == 'medium' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+              {{ r.risk_score }}
+            </span>
+          </td>
+          <td>{{ r.risk_level|capitalize }}</td>
+          <td><span class="small text-secondary" title="{{ format_reasons(r.risk_reasons) }}">{{ format_reasons(r.risk_reasons) }}</span></td>
+          <td>
+            {% if r.report_path %}
+            <a href="{{ url_for('reports.download_report', evidence_id=r.id) }}" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-download"></i> Download
+            </a>
+            {% else %}<span class="text-muted">—</span>{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4"><i class="bi bi-inbox fs-4 d-block mb-2"></i>No forensic evidence records yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

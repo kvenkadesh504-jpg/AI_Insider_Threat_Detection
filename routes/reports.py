@@ -14,7 +14,7 @@ reports_bp = Blueprint("reports", __name__)
 @admin_required
 def evidence_list():
     records = AttackEvidence.query.order_by(AttackEvidence.created_at.desc()).all()
-    return render_template("reports.html", records=records, format_datetime=format_datetime,
+    return render_template("forensic_reports.html", records=records, format_datetime=format_datetime,
                            format_reasons=format_reasons)
 
 
